@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>JS Minecraft Multiplayer</title>
+<style>
+body { margin:0; overflow:hidden; font-family:sans-serif; background:#87CEEB; }
+canvas { display:block; }
+#platformMenu, #worldMenu, #menu {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:#222; color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:20;
+}
+button { margin:10px; padding:10px 20px; font-size:18px; cursor:pointer; }
+#hud { position:fixed; top:10px; left:10px; color:white; font-size:16px; z-index:10; }
+#hud div { margin-bottom:5px; }
+</style>
+</head>
+<body>
+
+<!-- Меню выбора платформы -->
+<div id="platformMenu">
+  <h2>Выберите платформу</h2>
+  <button id="pcBtn">ПК</button>
+  <button id="mobileBtn">Телефон</button>
+</div>
+
+<!-- Меню выбора мира -->
+<div id="worldMenu" style="display:none;">
+  <h2>Создание мира</h2>
+  <button class="worldBtn" data-size="infinite">Бесконечный (мало FPS)</button>
+  <button class="worldBtn" data-size="4chunk">4 чанка (средний FPS)</button>
+  <button class="worldBtn" data-size="2chunk">2 чанка (100+ FPS)</button>
+</div>
+
+<!-- Меню подключения к серверу -->
+<div id="menu" style="display:none;">
+  <h2>Подключение к серверу</h2>
+  <label>Имя игрока: <input type="text" id="playerName" value="Player"></label><br>
+  <label>Сервер: <input type="text" id="serverAddr" value="ws://localhost:8765"></label><br>
+  <button id="connectBtn">Подключиться</button>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="block-info">Выбран блок: Dirt</div>
+  <div id="stats">Блоков поставлено: 0 | сломано: 0</div>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.150/build/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
